@@ -122,9 +122,11 @@ rpi-web-host/
 |   |-- 08-operations-and-backups.md
 |   `-- 09-troubleshooting.md
 `-- deploy/
-    `-- wordpress/
-        |-- compose.yaml
-        `-- .env.example
+|   `-- wordpress/
+|       |-- compose.yaml
+|       `-- .env.example
+`-- scripts/
+    `-- backup-wordpress.sh
 ```
 
 ## Contributing
