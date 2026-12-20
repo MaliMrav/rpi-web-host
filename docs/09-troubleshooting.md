@@ -28,13 +28,14 @@ sudo docker compose config --quiet
 
 The example uses `gw_priority` to select the preferred default gateway for a container connected to multiple networks.
 
-Use Docker Compose 2.33.1 or later:
+Use Docker Engine 28.0 or later and Docker Compose 2.33.1 or later:
 
 ```bash
+sudo docker version
 sudo docker compose version
 ```
 
-Update the Docker Compose plugin from the official Docker APT repository if necessary.
+Update the Docker Engine and/or Compose plugin from the official Docker APT repository if necessary.
 
 ## Port 8081 is not reachable
 
