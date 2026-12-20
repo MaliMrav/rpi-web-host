@@ -121,7 +121,7 @@ rpi-web-host/
 |   |-- 07-reverse-proxy-and-dns.md
 |   |-- 08-operations-and-backups.md
 |   `-- 09-troubleshooting.md
-`-- deploy/
+|-- deploy/
 |   `-- wordpress/
 |       |-- compose.yaml
 |       `-- .env.example
