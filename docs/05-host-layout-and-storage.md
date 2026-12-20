@@ -58,7 +58,15 @@ The `html` and `mariadb` directories are initially empty. The official image ent
 
 ## 5.2 Copy the deployment files
 
-From a clone of this repository, copy the Compose project files into the host's Compose directory:
+Clone the repository on the Raspberry Pi:
+
+```bash
+cd ~
+git clone https://github.com/MaliMrav/rpi-web-host.git
+cd rpi-web-host
+```
+
+Copy the Compose project files into the host's Compose directory:
 
 ```bash
 cp deploy/wordpress/compose.yaml \
