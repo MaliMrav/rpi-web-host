@@ -147,7 +147,6 @@ Verify both files:
 sudo stat -c '%A %U:%G %n' \
     /srv/docker/compose/wordpress/secrets/mariadb_root_password \
     /srv/docker/compose/wordpress/secrets/wordpress_db_password
-
 ```
 
 Expected permissions for the tested image:
@@ -155,7 +154,7 @@ Expected permissions for the tested image:
 ```text
 -r-------- root:root       mariadb_root_password
 -r--r----- root:www-data   wordpress_db_password
-b```
+```
 
 The numeric group 33 is a property of the tested image, not a universal rule for every WordPress image. Re-check the image if you change it.
 
