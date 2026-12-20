@@ -74,7 +74,7 @@ Edit `.env` with the values for your network and public site:
 vi /srv/docker/compose/wordpress/.env
 ```
 
-The `.env` file is intendionally excluded from Git. Do not commit it.
+The `.env` file is intentionally excluded from Git. Do not commit it.
 
 ## 5.3 Choose a host address and unused Docker subnets
 
