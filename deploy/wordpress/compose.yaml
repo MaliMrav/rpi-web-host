@@ -3,7 +3,7 @@ name: wordpress
 services:
 
   wordpress:
-    image: wordpress7.2.0-php8.5-apache
+    image: wordpress:7.2.0-php8.5-apache
     restart: unless-stopped
 
     depends_on:
@@ -11,7 +11,7 @@ services:
         condition: service_healthy
 
     ports:
-      - "${HOST_BIND_IP?:Set HOST_BIND_IPb in .env}:${WORDPRESS_HTTP_PORT:-8081}:80"
+      - "${HOST_BIND_IP:?Set HOST_BIND_IP in .env}:${WORDPRESS_HTTP_PORT:-8081}:80"
 
     environment:
       WORDPRESS_DB_HOST: mariadb:3306
@@ -67,7 +67,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - healthcheck.sh
+        - healtcheck.sh
         - --connect
         - --innodb_initialized
       interval: 10s
