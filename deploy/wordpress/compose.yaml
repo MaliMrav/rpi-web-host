@@ -67,7 +67,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - healtcheck.sh
+        - healthcheck.sh
         - --connect
         - --innodb_initialized
       interval: 10s
