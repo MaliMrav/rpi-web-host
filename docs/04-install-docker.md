@@ -113,9 +113,9 @@ Leave Docker's internal data root in its default location for the initial instal
 
 ## 4.7 Minimum Compose feature level
 
-The example Compose file uses `gw_priority` to select the preferred default gateway for a container attached to more than one network.
+The example Compose file uses `gw_priority` to select the preferred default gateway for a container attached to more than one network. This feature requires Docker Engine 28.0 or later and Docker Compose 2.33.1 or later.
 
-Use Docker Compose 2.33.1 or later. Check the installed version:
+Check the installed versions:
 
 ```bash
 sudo docker compose version
