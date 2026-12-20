@@ -16,43 +16,29 @@ The design intentionally separates:
 ## Logical architecture
 
 ```text
-                         PUBLIC INTERNET
-                                |
-                          TCP 80 / 443
-                                |
-                                v
-                    +-----------------------+
-                    | Existing reverse      |
-                    | proxy (Nginx)         |
-                    | TLS certificate       |
-                    +-----------------------+
-                                |
-                     Private HTTP origin
-                      HOST_ADDRESS:8081
-                                |
-                                v
-+----------------------------------------------------------------+
-| Raspberry Pi host                                              |
-|                                                                |
-|  Physical Ethernet interface: HOST_ADDRESS                     |
-|                                                                |
-|  Docker                                                        |
-|                                                                |
-|  +--------------------------------+                                  |
-|  | WordPress container      |                                  |
-|  | Apache + PHP + WordPress |                                  |
-|  +--------------------------------+                                  |
-|        | frontend network   | backend network                  |
-|        |                    |                                   |
-|        |                    v                                   |
-|        |          +----------------------+                     |
-|        |          | MariaDB container    |                     |
-|        |          | Database             |                     |
-|        |          +----------------------+                     |
-|        |                                                        |
-|  Published host port: HOST_ADDRESS:8081 -> container:80        |
-|  MariaDB port 3306 is not published on the host.               |
-+----------------------------------------------------------------+
+Public Internet
+    |
+    | TCP 80 / 443
+    v
+Existing Nginx reverse proxy
+    |  TLS termination
+    |
+    | Private HTTP origin connection
+    | HOST_ADDRESS:8081
+    v
+Raspberry Pi host
+    |
+    | Docker published port
+    v
+WordPress container
+    |                    \
+    | frontend network   | backend network
+    |                    |
+    |                    v
+    |               MariaDB container
+    |               backend network only
+
+MariaDB port 3306 is not published on the host.
 ```
 
 ## Network responsibilities
