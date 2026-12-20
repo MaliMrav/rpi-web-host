@@ -1,0 +1,103 @@
+name: wordpress
+
+services:
+
+  wordpress:
+    image: wordpress7.2.0-php8.5-apache
+    restart: unless-stopped
+
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+    ports:
+      - "${HOST_BIND_IP?:Set HOST_BIND_IPb in .env}:${WORDPRESS_HTTP_PORT:-8081}:80"
+
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/wordpress_db_password
+
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', '${WORDPRESS_SITE_URL:?Set WORDPRESS_SITE_URL in .env}' );
+        define( 'WP_SITEURL', '${WORDPRESS_SITE_URL:?Set WORDPRESS_SITE_URL in .env}' );
+
+    secrets:
+      - wordpress_db_password
+
+    volumes:
+      - type: bind
+        source: /srv/docker/data/wordpress/html
+        target: /var/www/html
+        bind:
+          create_host_path: false
+
+    networks:
+      frontend:
+        gw_priority: 1
+      backend: {}
+
+    stop_grace_period: 30s
+
+  mariadb:
+    image: mariadb:11.8.10
+    restart: unless-stopped
+
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD_FILE: /run/secrets/wordpress_db_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/mariadb_root_password
+
+    secrets:
+      - mariadb_root_password
+      - wordpress_db_password
+
+    volumes:
+      - type: bind
+        source: /srv/docker/data/wordpress/mariadb
+        target: /var/lib/mysql
+        bind:
+          create_host_path: false
+
+    networks:
+      - backend
+
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+    stop_grace_period: 1m
+
+networks:
+
+  frontend:
+    name: wordpress_frontend
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${FRONTEND_SUBNET:-10.88.10.0/24}
+
+  backend:
+    name: wordpress_backend
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BACKEND_SUBNET:-10.88.20.0/24}
+
+secrets:
+
+  mariadb_root_password:
+    file: ./secrets/mariadb_root_password
+
+  wordpress_db_password:
+    file: ./secrets/wordpress_db_password
