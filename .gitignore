@@ -1,0 +1,25 @@
+# Local Compose environment and credentials
+.env
+**/.env
+!**/.env.example
+**/secrets/*
+!**/secrets/README.md
+
+# Backups and database exports
+*.sql
+*.sql.gz
+*.dump
+*.bak
+/backups/
+*.tar
+*.tar.gz
+
+# Python/editor/runtime noise
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.swp
+*.swo
+*~
