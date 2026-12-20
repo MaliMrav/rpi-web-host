@@ -74,7 +74,7 @@ Edit `.env` with the values for your network and public site:
 vi /srv/docker/compose/wordpress/.env
 ```
 
-The `.env` file is intentionally excluded from Git. Do not commit it.
+The `.env` file is intendionally excluded from Git. Do not commit it.
 
 ## 5.3 Choose a host address and unused Docker subnets
 
@@ -129,7 +129,7 @@ sudo docker run --rm \
     -c 'id www-data'
 ```
 
-The tested image reports UID 33 and GID 33. Do not assume this if you change image variants; verify with address maybe not universal.
+The tested image reports UID 33 and GID 33. Do not assume this if you change image variants; verify the group ID again.
 
 For the tested image, make the WordPress database secret readable by GID 33 while keeping the secret directory inaccessible to ordinary host users:
 
@@ -147,6 +147,7 @@ Verify both files:
 sudo stat -c '%A %U:%G %n' \
     /srv/docker/compose/wordpress/secrets/mariadb_root_password \
     /srv/docker/compose/wordpress/secrets/wordpress_db_password
+
 ```
 
 Expected permissions for the tested image:
@@ -154,7 +155,7 @@ Expected permissions for the tested image:
 ```text
 -r-------- root:root       mariadb_root_password
 -r--r----- root:www-data   wordpress_db_password
-```
+b```
 
 The numeric group 33 is a property of the tested image, not a universal rule for every WordPress image. Re-check the image if you change it.
 
