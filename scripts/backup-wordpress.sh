@@ -65,7 +65,7 @@ docker compose stop wordpress
 trap restart_wordpress EXIT
 trap 'exit 1' HUP INT TERM
 
-docker compose exec -T mariadb sh -ec '
+docker compose exec -T --user 0 mariadb sh -ec '
     umask 077
     credentials="$(mktemp)"
     trap '\''rm -f "$credentials"'\'' EXIT
